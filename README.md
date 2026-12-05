@@ -14,10 +14,10 @@ Radio Ip-NeT is an Android app for listening to Radio Angel and Radio Tequila Cl
 | Name | **Radio Ip-NeT** |
 | Application ID | `ro.ipnet` |
 | Minimum Android | 6.0 (API 23) |
-| Source version on `main` | 1.1.47 |
+| Source version on `main` | 1.1.48 |
 | Latest published version | 1.1.47 |
 
-The source version and latest published APK are both **1.1.47**. Download the [official APK](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
+The source version is **1.1.48**; the latest published APK is **1.1.47** until the v1.1.48 release is tagged. Download the [official APK](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
 
 ### Radio stations
 
@@ -104,10 +104,10 @@ Radio Ip-NeT este o aplicație Android pentru ascultarea posturilor Radio Angel 
 | Nume | **Radio Ip-NeT** |
 | Application ID | `ro.ipnet` |
 | Android minim | 6.0 (API 23) |
-| Versiunea sursei de pe `main` | 1.1.47 |
+| Versiunea sursei de pe `main` | 1.1.48 |
 | Ultima versiune publicată | 1.1.47 |
 
-Versiunea sursei și ultimul APK publicat sunt ambele **1.1.47**. Descarcă [APK-ul oficial](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
+Versiunea sursei este **1.1.48**; ultimul APK publicat rămâne **1.1.47** până la tag-ul v1.1.48. Descarcă [APK-ul oficial](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
 
 ### Posturi radio
 
