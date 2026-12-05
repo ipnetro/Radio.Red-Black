@@ -180,18 +180,24 @@ private fun Text(
 class MainActivity : ComponentActivity() {
     private var controller by mutableStateOf<MediaController?>(null)
     private var isActivityVisible by mutableStateOf(false)
+    private var controllerFuture: com.google.common.util.concurrent.ListenableFuture<MediaController>? = null
 
     override fun onStart() {
         super.onStart()
         isActivityVisible = true
         val token = SessionToken(this, ComponentName(this, RadioPlaybackService::class.java))
         val future = MediaController.Builder(this, token).buildAsync()
-        future.addListener({ controller = future.get() }, MoreExecutors.directExecutor())
+        controllerFuture = future
+        future.addListener({
+            // Ignore a connection that finishes after onStop(): releaseFuture() already handled it.
+            if (controllerFuture === future) controller = runCatching { future.get() }.getOrNull()
+        }, MoreExecutors.directExecutor())
     }
 
     override fun onStop() {
         isActivityVisible = false
-        controller?.release()
+        controllerFuture?.let { MediaController.releaseFuture(it) }
+        controllerFuture = null
         controller = null
         super.onStop()
     }
@@ -346,7 +352,12 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
             val listener = object : Player.Listener {
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
                     playing = isPlaying
-                    if (isPlaying) status = "Radio redă în fundal"
+                    if (isPlaying) {
+                        // The service reconnects automatically after a stream error.
+                        stationUnavailable = false
+                        stationConnecting = false
+                        status = "Radio redă în fundal"
+                    }
                 }
 
                 override fun onPlaybackStateChanged(playbackState: Int) {
@@ -383,8 +394,9 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
         }
     }
 
-    fun playStation(index: Int) {
-        selected = index.coerceIn(0, stations.lastIndex)
+    fun playStation(requestedIndex: Int) {
+        val index = requestedIndex.coerceIn(0, stations.lastIndex)
+        selected = index
         prefs.edit()
             .putInt("last_station_index", selected)
             .putString("last_station_name", stations[selected].name)
@@ -648,14 +660,14 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
         checkForUpdate(showUpToDate = true)
     }
 
-    LaunchedEffect(controller, selected, playing, isActivityVisible, stationUnavailable) {
+    LaunchedEffect(controller, selected, stations, playing, isActivityVisible, stationUnavailable) {
         if (!isActivityVisible) return@LaunchedEffect
         // Poll while the app is visible; keep background playback free of UI metadata polling.
         // Do not wait for ExoPlayer to report isPlaying: the new station's metadata
         // can be fetched while the audio stream is still connecting.
         var lastSongKey = ""
         val stationIndex = selected
-        val station = stations[stationIndex]
+        val station = stations.getOrNull(stationIndex) ?: return@LaunchedEffect
         while (selected == stationIndex) {
             val c = controller
             if (!stationUnavailable && (playing || c?.isPlaying == true)) {
@@ -1100,7 +1112,16 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
 
 private data class SongRequest(val id: String, val title: String, val artist: String)
 
-private suspend fun loadHipHopRequests(stationId: String): List<SongRequest> = withContext(Dispatchers.IO) {
+private suspend fun loadHipHopRequests(stationId: String): List<SongRequest> = try {
+    loadHipHopRequestsOrThrow(stationId)
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (_: Exception) {
+    // Offline server or malformed JSON must not crash the app.
+    emptyList()
+}
+
+private suspend fun loadHipHopRequestsOrThrow(stationId: String): List<SongRequest> = withContext(Dispatchers.IO) {
     val endpoint = "https://radio.ip-net.ro/api/station/" + Uri.encode(stationId) + "/requests"
     val connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
         connectTimeout = 8000
@@ -1146,7 +1167,16 @@ private suspend fun submitHipHopRequest(stationId: String, requestId: String): S
     } finally { connection.disconnect() }
 }
 
-private suspend fun loadHipHopHistory(stationId: String): List<String> = withContext(Dispatchers.IO) {
+private suspend fun loadHipHopHistory(stationId: String): List<String> = try {
+    loadHipHopHistoryOrThrow(stationId)
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (_: Exception) {
+    // Offline server or malformed JSON must not crash the app.
+    emptyList()
+}
+
+private suspend fun loadHipHopHistoryOrThrow(stationId: String): List<String> = withContext(Dispatchers.IO) {
     val endpoint = "https://radio.ip-net.ro/api/nowplaying/" + Uri.encode(stationId)
     val connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
         connectTimeout = 8000

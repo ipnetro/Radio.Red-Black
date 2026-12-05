@@ -68,6 +68,22 @@ class RadioPlaybackService : MediaLibraryService() {
             return if (item == null) Futures.immediateFuture(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE, null))
             else Futures.immediateFuture(LibraryResult.ofItem(item, null))
         }
+
+        // Android Auto and other external browsers send only the mediaId, without a stream URI.
+        // Media3's default implementation rejects such items, so playback from the car never starts.
+        override fun onAddMediaItems(
+            mediaSession: MediaSession,
+            controller: MediaSession.ControllerInfo,
+            mediaItems: MutableList<MediaItem>
+        ): ListenableFuture<MutableList<MediaItem>> {
+            val resolved = mediaItems.mapNotNull { item ->
+                if (item.localConfiguration != null) item
+                else stations.firstOrNull { it.id == item.mediaId }?.let(::stationItem)
+            }.toMutableList()
+            return if (resolved.isEmpty() && mediaItems.isNotEmpty()) {
+                Futures.immediateFailedFuture(UnsupportedOperationException("Unknown station"))
+            } else Futures.immediateFuture(resolved)
+        }
     }
 
     private fun rootItem() = MediaItem.Builder()
