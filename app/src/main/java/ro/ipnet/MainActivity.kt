@@ -807,7 +807,6 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
                                 prefs.edit().putStringSet("favorites", favoriteNames).apply()
                             }
                         )
-                        DropdownMenuItem(text = { Text(if (englishUi) "🇬🇧 English" else "🇷🇴 Română") }, onClick = { englishUi = !englishUi; appEnglish.value = englishUi; prefs.edit().putBoolean("english_ui", englishUi).apply() })
                         DropdownMenuItem(text = { Text("Istoric ascultare") }, onClick = { menuExpanded = false; showHistoryDialog = true })
                         DropdownMenuItem(text = { Text("Versiune") }, onClick = { menuExpanded = false; showVersionDialog = true })
                         DropdownMenuItem(text = { Text(updateMenuLabel) }, onClick = {
@@ -822,6 +821,23 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
                         }
                     }
                 }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                // Language switch lives on the right side of the header, opposite the ☰ menu.
+                Surface(
+                    onClick = {
+                        englishUi = !englishUi
+                        appEnglish.value = englishUi
+                        prefs.edit().putBoolean("english_ui", englishUi).apply()
+                    },
+                    color = Color(0xFF21141A),
+                    shape = CircleShape,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF5A2635))
+                ) {
+                    MaterialText(if (englishUi) "🇬🇧 EN" else "🇷🇴 RO", color = Color.White, fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp))
+                }
+                Spacer(Modifier.width(8.dp))
                 Surface(
                     color = Color(0xFF35121D),
                     shape = CircleShape,
@@ -836,6 +852,7 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
                         Text("LIVE", color = Color(0xFFFFA2B5), fontSize = 10.sp,
                             fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
                     }
+                }
                 }
             }
 
