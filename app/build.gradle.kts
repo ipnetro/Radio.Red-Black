@@ -23,8 +23,8 @@ android {
         applicationId = "ro.ipnet"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1001048
-        versionName = "1.1.48"
+        versionCode = 1001049
+        versionName = "1.1.49"
     }
     buildTypes {
         getByName("release") {
