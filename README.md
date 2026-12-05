@@ -55,7 +55,7 @@ The app downloads its station configuration from the Radio Ip-NeT service, so th
 
 ### Automatic updates
 
-The app reads the available version from `update.ip-net.ro/version.json`. The server file must be updated after a release; the values required for Release **1.1.47** are in the [updater instructions](update-server/README.md). Until the server is updated, users on version 1.1.45 can manually download the new APK from Releases.
+The app reads the available version from `update.ip-net.ro/version.json`. The server file must be updated after a release; the values required for Release **1.1.48** are in the [updater instructions](update-server/README.md). Until the server is updated, users on older versions can manually download the new APK from Releases.
 
 ### Installation
 
@@ -145,7 +145,7 @@ Aplicația descarcă și configurația posturilor de la serviciul Radio Ip-NeT, 
 
 ### Actualizări automate
 
-Aplicația citește versiunea disponibilă de la `update.ip-net.ro/version.json`. Fișierul de pe server trebuie actualizat după publicarea unei versiuni; valorile necesare pentru Release-ul **1.1.47** sunt în [instrucțiunile updaterului](update-server/README.md). Până la actualizarea serverului, utilizatorii versiunii 1.1.45 pot descărca manual APK-ul nou din Releases.
+Aplicația citește versiunea disponibilă de la `update.ip-net.ro/version.json`. Fișierul de pe server trebuie actualizat după publicarea unei versiuni; valorile necesare pentru Release-ul **1.1.48** sunt în [instrucțiunile updaterului](update-server/README.md). Până la actualizarea serverului, utilizatorii versiunilor mai vechi pot descărca manual APK-ul nou din Releases.
 
 ### Instalare
 
