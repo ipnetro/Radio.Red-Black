@@ -1,9 +1,13 @@
 # Radio Ip-NeT
 
+<p align="center"><img src="artwork/radio-ipnet-banner.jpg" alt="Radio IP-NET" width="100%"></p>
+
 ## 🇬🇧
 
 
 **Your favorite music live on Android.**
+
+<p align="center"><img src="artwork/radio-ipnet-logo.jpg" alt="Radio IP-NET logo" width="220"> <img src="artwork/radio-ipnet-studio.jpg" alt="Radio IP-NET studio" width="390"></p>
 
 Radio Ip-NeT is an Android app for listening to Radio Angel and Radio Tequila Club. Choose a station, start playback, and keep listening in the background, including with media controls in the notification or on the lock screen.
 
@@ -14,10 +18,10 @@ Radio Ip-NeT is an Android app for listening to Radio Angel and Radio Tequila Cl
 | Name | **Radio Ip-NeT** |
 | Application ID | `ro.ipnet` |
 | Minimum Android | 6.0 (API 23) |
-| Source version on `main` | 1.1.48 |
-| Latest published version | 1.1.47 |
+| Source version on `main` | 1.1.49 |
+| Latest published version | 1.1.48 |
 
-The source version is **1.1.48**; the latest published APK is **1.1.47** until the v1.1.48 release is tagged. Download the [official APK](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
+The source version is **1.1.49**; the latest published APK is **1.1.48** until the v1.1.49 release is tagged. Download the [official APK](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
 
 ### Radio stations
 
@@ -55,7 +59,7 @@ The app downloads its station configuration from the Radio Ip-NeT service, so th
 
 ### Automatic updates
 
-The app reads the available version from `update.ip-net.ro/version.json`. The server file must be updated after a release; the values required for Release **1.1.48** are in the [updater instructions](update-server/README.md). Until the server is updated, users on older versions can manually download the new APK from Releases.
+The app reads the available version from `update.ip-net.ro/version.json`. The server file must be updated after a release; the values required for Release **1.1.49** are in the [updater instructions](update-server/README.md). Until the server is updated, users on older versions can manually download the new APK from Releases.
 
 ### Installation
 
@@ -104,10 +108,10 @@ Radio Ip-NeT este o aplicație Android pentru ascultarea posturilor Radio Angel 
 | Nume | **Radio Ip-NeT** |
 | Application ID | `ro.ipnet` |
 | Android minim | 6.0 (API 23) |
-| Versiunea sursei de pe `main` | 1.1.48 |
-| Ultima versiune publicată | 1.1.47 |
+| Versiunea sursei de pe `main` | 1.1.49 |
+| Ultima versiune publicată | 1.1.48 |
 
-Versiunea sursei este **1.1.48**; ultimul APK publicat rămâne **1.1.47** până la tag-ul v1.1.48. Descarcă [APK-ul oficial](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
+Versiunea sursei este **1.1.49**; ultimul APK publicat rămâne **1.1.48** până la tag-ul v1.1.49. Descarcă [APK-ul oficial](https://github.com/ipnetro/Radio.Red-Black/releases/latest).
 
 ### Posturi radio
 
@@ -145,7 +149,7 @@ Aplicația descarcă și configurația posturilor de la serviciul Radio Ip-NeT, 
 
 ### Actualizări automate
 
-Aplicația citește versiunea disponibilă de la `update.ip-net.ro/version.json`. Fișierul de pe server trebuie actualizat după publicarea unei versiuni; valorile necesare pentru Release-ul **1.1.48** sunt în [instrucțiunile updaterului](update-server/README.md). Până la actualizarea serverului, utilizatorii versiunilor mai vechi pot descărca manual APK-ul nou din Releases.
+Aplicația citește versiunea disponibilă de la `update.ip-net.ro/version.json`. Fișierul de pe server trebuie actualizat după publicarea unei versiuni; valorile necesare pentru Release-ul **1.1.49** sunt în [instrucțiunile updaterului](update-server/README.md). Până la actualizarea serverului, utilizatorii versiunilor mai vechi pot descărca manual APK-ul nou din Releases.
 
 ### Instalare
 

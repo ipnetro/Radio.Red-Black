@@ -19,6 +19,7 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -856,7 +857,16 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
                 }
             }
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(16.dp))
+            // Brand banner
+            Image(
+                painter = androidx.compose.ui.res.painterResource(R.drawable.radio_ipnet_banner),
+                contentDescription = "Radio IP-NET",
+                modifier = Modifier.fillMaxWidth().aspectRatio(3f)
+                    .clip(RoundedCornerShape(20.dp)),
+                contentScale = ContentScale.Crop
+            )
+            Spacer(Modifier.height(16.dp))
             // Main player card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -892,11 +902,12 @@ private fun RadioScreen(controller: MediaController?, isActivityVisible: Boolean
                                     contentScale = ContentScale.Crop
                                 )
                             } else {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("♫", color = Color(0xFFFF5274), fontSize = 43.sp)
-                                    Text("IP•NET", color = Color.White, fontSize = 9.sp,
-                                        fontWeight = FontWeight.Black, letterSpacing = 1.5.sp)
-                                }
+                                Image(
+                                    painter = androidx.compose.ui.res.painterResource(R.drawable.radio_ipnet_logo),
+                                    contentDescription = "Radio IP-NET",
+                                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(22.dp)),
+                                    contentScale = ContentScale.Crop
+                                )
                             }
                         }
                         Spacer(Modifier.width(15.dp))
